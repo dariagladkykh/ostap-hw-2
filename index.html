@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Minister for a Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ SETTINGS: put your e-mail here ============ */
+</style>
+<script>
+  const TEACHER_EMAIL = "YOUR_EMAIL_HERE";   // ← replace with your e-mail, e.g. "hope@gmail.com"
+  const STUDENT_DEFAULT = "Ostap";
+</script>
+<style>
+:root{
+  --paper:#f6f4ef; --card:#fffdf9; --ink:#14171f; --mute:#62666f; --line:#d9d5cb; --rule:#14171f;
+  --navy:#1b2a4a; --navy-soft:#e6eaf3; --red:#a3201c; --red-soft:#f7e4e2; --green:#1f6b46; --green-soft:#e2f0e8; --gold:#9a7418;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+.mast{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0 12px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mast .t{font:700 15px/1 "Source Serif 4",Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+.mast .d{font-size:13px;color:var(--mute)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.05;margin:6px 0 10px}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:4px 0 8px}
+h3{font-size:19px;margin:18px 0 6px}
+.kick{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.lead{font:400 19px/1.55 "Source Serif 4",Georgia,serif;color:#2b2f38;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;margin:14px 0}
+.brief{border-left:3px solid var(--navy);background:var(--card);padding:14px 18px;margin:14px 0;font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.meters{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:center}
+.meter .l{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.bar{height:6px;background:var(--line);margin-top:4px}
+.fill{height:100%;background:var(--navy);transition:width .5s}
+.fill.int{background:var(--green)}
+.step{font:600 12px/1 Inter;letter-spacing:.1em;color:var(--mute)}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{text-align:left;background:var(--card);border:1px solid var(--line);padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:8px}
+.opt:hover{border-color:var(--navy)}
+.opt .k{font:700 15px "Source Serif 4",serif;color:var(--navy)}
+.opt.sel{border:2px solid var(--navy);background:var(--navy-soft)}
+.opt:disabled{cursor:default}
+.consq{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-family:"Source Serif 4",serif;font-size:17px}
+.consq .hl{font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:15px;font-family:Inter,sans-serif}
+textarea,input[type=text]{width:100%;font:16px/1.6 "Source Serif 4",Georgia,serif;color:var(--ink);background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:0}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--navy);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chk{font-size:13px;border:1px solid var(--line);padding:4px 9px;color:var(--mute);background:var(--card)}
+.chk.on{border-color:var(--green);color:var(--green);background:var(--green-soft);font-weight:600}
+.chk.on::before{content:"✓ "}
+.wc{font-size:13px;color:var(--mute);margin-top:6px}
+.q{font-family:"Source Serif 4",serif;font-size:18px;margin:16px 0 6px}
+.q .who{font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:2px}
+.btn{background:var(--navy);color:#fff;border:0;padding:13px 22px;font:600 15px Inter,sans-serif;letter-spacing:.02em;cursor:pointer}
+.btn:hover{background:#0f1a33}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.note{font-size:14px;color:var(--mute)}
+.warn{color:var(--red);font-size:14px}
+.quiz{display:grid;gap:10px}
+.qz{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;font-family:"Source Serif 4",serif;font-size:17px}
+.qz input{display:inline-block;width:150px;padding:4px 8px;font-size:16px;border:0;border-bottom:2px solid var(--ink);background:#fff}
+.qz input.ok{border-color:var(--green);background:var(--green-soft)}
+.qz input.no{border-color:var(--red);background:var(--red-soft)}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:14px}
+.vote div{padding:16px;text-align:center}
+.vote .n{font:700 40px/1 "Source Serif 4",serif}
+.vote .ay{border-right:1px solid var(--line)}
+.front{border:3px double var(--ink);background:var(--card);padding:22px;text-align:center;margin:16px 0}
+.front .paper{font:700 14px Inter;letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.front .head{font:700 clamp(26px,6vw,40px)/1.1 "Source Serif 4",serif;text-transform:uppercase}
+.front .sub{font-family:"Source Serif 4",serif;color:var(--mute);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:14px 0}
+.stats div{padding:14px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats .n{font:700 28px "Source Serif 4",serif}
+.stats .l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hidden{display:none!important}
+.sent{background:var(--green-soft);border:1px solid var(--green);padding:14px 16px;margin-top:12px}
+.err{background:var(--red-soft);border:1px solid var(--red);padding:14px 16px;margin-top:12px}
+@media (max-width:560px){.meters{grid-template-columns:1fr 1fr}.meters .step{grid-column:1/-1}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mast"><span class="t">The Republic of Novaria</span><span class="d" id="today"></span></div>
+
+  <div class="meters hidden" id="meters">
+    <div class="meter"><div class="l"><span>Public approval</span><span id="apV">50%</span></div><div class="bar"><div class="fill" id="apF" style="width:50%"></div></div></div>
+    <div class="meter"><div class="l"><span>Integrity</span><span id="inV">50</span></div><div class="bar"><div class="fill int" id="inF" style="width:50%"></div></div></div>
+    <div class="step" id="stepTxt">Step 1 of 6</div>
+  </div>
+
+  <!-- 0 OATH -->
+  <section class="sec" data-s="0">
+    <div class="kick">Homework · Politics track</div>
+    <h1>Prime Minister for a Day</h1>
+    <p class="lead">This morning, Parliament elected you Prime Minister of Novaria, a small democracy. By tonight you will face a scandal, a press conference and a vote. Every decision changes your public approval and your integrity. Your English is your only weapon.</p>
+    <div class="card">
+      <h3 style="margin-top:0">How it works</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li>The scandal: choose how to react, then write a public statement.</li>
+        <li>The press conference: answer three journalists.</li>
+        <li>Parliament: propose a law and give a speech.</li>
+        <li>The press gallery quiz: eight quick words.</li>
+        <li>Read tomorrow's front page, then press <b>Send to teacher</b>.</li>
+      </ol>
+      <p class="note">Checks under each text box turn green when your English uses the tools from our lessons: power words, mixed conditionals, past modals, concessions. Your progress is saved in this browser.</p>
+      <h3>Take the oath</h3>
+      <input type="text" id="name" placeholder="Your name" aria-label="Your name">
+      <div class="row"><button class="btn" id="oath">I swear to serve the people</button></div>
+    </div>
+  </section>
+
+  <!-- 1 SCANDAL CHOICE -->
+  <section class="sec hidden" data-s="1">
+    <div class="kick">09:00 · Breaking news</div>
+    <h2>The Minister's birthday party</h2>
+    <div class="brief">The <i>Novaria Herald</i> publishes photos: during last winter's national emergency, when families were banned from meeting, your Minister of Health, Viktor Hale, held a birthday party in his office. Thirty guests. Cake. Music. He says it was "a work meeting". The country is furious: <i>one rule for them, one rule for us</i>.</div>
+    <h3>What do you do first?</h3>
+    <div class="opts" id="c1opts"></div>
+    <div id="c1res"></div>
+    <div class="row"><button class="btn hidden" id="c1next">Write your statement</button></div>
+  </section>
+
+  <!-- 2 STATEMENT -->
+  <section class="sec hidden" data-s="2">
+    <div class="kick">10:30 · Downing Street of Novaria</div>
+    <h2>Your public statement</h2>
+    <div class="brief" id="c1recap"></div>
+    <p>Write the statement you will read to the cameras: <b>60–110 words</b>.</p>
+    <textarea id="st" placeholder="Good morning. Last night, the Herald published serious allegations…"></textarea>
+    <div class="wc" id="stWc">0 words</div>
+    <div class="checks" id="stChk"></div>
+    <div class="row"><button class="btn" id="stNext">Read it to the cameras</button><span class="warn hidden" id="stWarn">Write at least 60 words.</span></div>
+  </section>
+
+  <!-- 3 PRESS -->
+  <section class="sec hidden" data-s="3">
+    <div class="kick">13:00 · Press conference</div>
+    <h2>Three journalists, three questions</h2>
+    <p>Answer each one in 1–3 sentences. A good politician answers the question <i>and</i> controls the story.</p>
+    <div class="q"><span class="who">The Herald</span>"Prime Minister, did you know about the party at the time?"</div>
+    <textarea id="p1" style="min-height:90px" placeholder="I can't have known, because… / I should have…"></textarea>
+    <div class="checks" id="p1Chk"></div>
+    <div class="q"><span class="who">National Radio</span>"If the inquiry had started a year ago, would Mr Hale still be in your government today?"</div>
+    <textarea id="p2" style="min-height:90px" placeholder="If the inquiry had started earlier, Mr Hale would…"></textarea>
+    <div class="checks" id="p2Chk"></div>
+    <div class="q"><span class="who">Novaria TV</span>"Many people say politicians always protect each other. Why should anyone trust you?"</div>
+    <textarea id="p3" style="min-height:90px" placeholder="I understand why people feel that way, however…"></textarea>
+    <div class="checks" id="p3Chk"></div>
+    <div class="row"><button class="btn" id="pNext">End the press conference</button><span class="warn hidden" id="pWarn">Answer all three questions.</span></div>
+  </section>
+
+  <!-- 4 PARLIAMENT -->
+  <section class="sec hidden" data-s="4">
+    <div class="kick">16:00 · Parliament</div>
+    <h2>Propose a new law</h2>
+    <p>Parliament has 300 members. You need <b>151 votes</b>. Choose your bill:</p>
+    <div class="opts" id="billOpts"></div>
+    <div id="speechBox" class="hidden">
+      <h3>Your speech: 90–150 words</h3>
+      <div class="brief" style="font-size:15px">Structure: <b>Opening</b> (Mr Speaker, I'm here to argue that…) · <b>2 arguments</b> with evidence · <b>a concession</b> (I'll admit that…, however…) · <b>a rebuttal</b> (My opponents have failed to mention…) · <b>a strong ending</b>.</div>
+      <textarea id="sp" style="min-height:200px" placeholder="Mr Speaker, I'm here to argue that…"></textarea>
+      <div class="wc" id="spWc">0 words</div>
+      <div class="checks" id="spChk"></div>
+      <div class="row"><button class="btn" id="voteBtn">Call the vote</button><span class="warn hidden" id="spWarn">Write at least 90 words.</span></div>
+      <div id="voteRes"></div>
+      <div class="row"><button class="btn hidden" id="spNext">Go to the press gallery</button></div>
+    </div>
+  </section>
+
+  <!-- 5 QUIZ -->
+  <section class="sec hidden" data-s="5">
+    <div class="kick">19:00 · The press gallery</div>
+    <h2>Eight words the journalists will use tomorrow</h2>
+    <p>Type the missing word. Each correct word adds integrity.</p>
+    <div class="card quiz" id="quiz"></div>
+    <div class="row"><button class="btn" id="qCheck">Check</button><button class="btn hidden" id="qNext">Read tomorrow's newspaper</button></div>
+    <div id="qRes" class="note"></div>
+  </section>
+
+  <!-- 6 FRONT PAGE + SEND -->
+  <section class="sec hidden" data-s="6">
+    <div class="kick">The next morning</div>
+    <div class="front"><div class="paper">The Novaria Herald</div><div class="head" id="fHead"></div><div class="sub" id="fSub"></div></div>
+    <div class="stats"><div><div class="n" id="sAp"></div><div class="l">Approval</div></div><div><div class="n" id="sIn"></div><div class="l">Integrity</div></div><div><div class="n" id="sCk"></div><div class="l">English checks</div></div></div>
+    <div class="card">
+      <h3 style="margin-top:0">Send your day to your teacher</h3>
+      <p class="note">Your teacher will receive all your decisions, texts and results by e-mail.</p>
+      <div class="row"><button class="btn" id="send">Send to teacher</button><button class="btn ghost" id="copy">Copy my report</button><button class="btn ghost" id="restart">Start again</button></div>
+      <div id="sendRes"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const S={name:'',ap:50,in:50,c1:null,st:'',p1:'',p2:'',p3:'',bill:null,sp:'',vote:null,quiz:{},quizScore:0,step:0,checks:{}};
+function save(){try{localStorage.setItem('pm-day',JSON.stringify(S))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('pm-day')||'null');if(d)Object.assign(S,d)}catch(e){}}
+$('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- checks ---------- */
+const POWER=['allegation','alleg','deny','denied','denies','mislead','misled','inquiry','fined','fine','double standards','resign','integrity','hold .* to account','held .* to account','accountab','precedent','downplay','backfire'];
+function sentences(t){return t.split(/(?<=[.!?])\s+/)}
+const RX={
+  power:t=>{let n=0;['allegation','alleg','\\bden(y|ied|ies)\\b','mislead|misled','inquiry','\\bfined?\\b','double standards','resign','integrity','to account|accountab','precedent','downplay','backfir'].forEach(p=>{if(new RegExp(p,'i').test(t))n++});return n},
+  bingham:t=>/breach|flout|impartial|redress|rule of law|equality before the law|above the law/i.test(t),
+  passive:t=>/\b(is|are|was|were|be|been|being)\s+(\w+ed|made|done|held|given|taken|told|seen|found|kept|broken|known|shown|sent|paid|chosen|written|brought|caught|led|misled|built|put|set)\b/i.test(t),
+  pastModal:t=>/\b(must|might|may|could|can't|cannot|couldn't|should|shouldn't|would|wouldn't)\s+have\s+\w+/i.test(t),
+  mixed:t=>sentences(t).some(s=>/\bif\b/i.test(s)&&/\bhad(n't| not)?\s+\w+/i.test(s)&&/\b(would|wouldn't|could|might)\s+(?!have\b)(?!not have\b)\w+/i.test(s)&&!/\b(would|could|might)(n't)?\s+have\b/i.test(s)),
+  third:t=>sentences(t).some(s=>/\bif\b/i.test(s)&&/\bhad\b/i.test(s)&&/\b(would|could|might)(n't| not)?\s+have\s+\w+/i.test(s)),
+  anyCond:t=>/\bif\b[^.?!]*\b(would|could|might|will)\b/i.test(t),
+  concession:t=>/I'?ll admit|I admit|that may be true|admittedly|I accept that|to be fair|I understand (why|that)/i.test(t),
+  rebuttal:t=>/fail(ed|s)? to mention|doesn't hold up|does not hold up|on the contrary|my opponents?|that argument/i.test(t),
+  opening:t=>/mr speaker|madam speaker|I'?m here to argue|I am here to argue|I firmly believe|honourable members/i.test(t),
+  wish:t=>/\bI wish\b|\bif only\b/i.test(t)
+};
+const wc=t=>(t.trim().match(/\b[\w'’-]+\b/g)||[]).length;
+function renderChecks(el,list,t){const res=list.map(([lab,fn])=>{const ok=fn(t);return '<span class="chk'+(ok?' on':'')+'">'+lab+'</span>'}).join('');$(el).innerHTML=res;return list.filter(([l,fn])=>fn(t)).length}
+const ST_CHECKS=[['3+ power words',t=>RX.power(t)>=3],['a passive',RX.passive],['a Bingham word',RX.bingham],['"hold … to account"',t=>/to account/i.test(t)]];
+const P1_CHECKS=[['a past modal (must / can\'t / should have…)',RX.pastModal]];
+const P2_CHECKS=[['a mixed conditional (if + had V3 → would + verb)',RX.mixed]];
+const P3_CHECKS=[['a concession',RX.concession],['a power word',t=>RX.power(t)>=1]];
+const SP_CHECKS=[['opening phrase',RX.opening],['a concession',RX.concession],['a rebuttal',RX.rebuttal],['a Bingham word',RX.bingham],['a conditional',RX.anyCond],['2+ power words',t=>RX.power(t)>=2]];
+
+/* ---------- meters ---------- */
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function bump(dap,din){S.ap=clamp(S.ap+dap,0,100);S.in=clamp(S.in+din,0,100);meters();save()}
+function meters(){$('apV').textContent=S.ap+'%';$('apF').style.width=S.ap+'%';$('inV').textContent=S.in;$('inF').style.width=S.in+'%'}
+
+/* ---------- navigation ---------- */
+function go(n){S.step=n;save();document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('hidden',+s.dataset.s!==n));$('meters').classList.toggle('hidden',n===0);$('stepTxt').textContent=n===0?'':'Step '+Math.min(n,6)+' of 6';window.scrollTo({top:0,behavior:'smooth'});if(n===6)front()}
+
+/* ---------- 0 oath ---------- */
+$('name').value=S.name||'';
+$('oath').onclick=()=>{S.name=$('name').value.trim()||STUDENT_DEFAULT;go(1)};
+
+/* ---------- 1 scandal ---------- */
+const C1=[
+ {t:'Defend him. Call the photos "fake news" and deny everything.',ap:-12,in:-20,hl:'PM denies party: "Fake news"',txt:'Two days later, the Herald publishes a video. The denial backfires. People say you are hiding the truth.'},
+ {t:'Launch an independent inquiry led by a retired judge, and suspend Hale until it reports.',ap:8,in:15,hl:'PM orders independent inquiry',txt:'Some ministers are angry with you, but most voters respect the decision. The judge starts work tomorrow.'},
+ {t:'Downplay it: "It was a work meeting with a cake. Let\'s focus on real problems."',ap:-15,in:-12,hl:'"Just a cake": PM downplays scandal',txt:'The strategy backfires immediately. The phrase "just a cake" is everywhere on social media.'},
+ {t:'Fire Hale immediately, before any investigation.',ap:6,in:-3,hl:'Hale sacked within the hour',txt:'Voters like your speed, but lawyers say you ignored due process: no investigation, no chance to answer. Is that the rule of law?'}
+];
+function drawC1(){$('c1opts').innerHTML=C1.map((o,i)=>'<button class="opt'+(S.c1===i?' sel':'')+'" data-i="'+i+'" '+(S.c1!==null?'disabled':'')+'><span class="k">'+'ABCD'[i]+'</span><span>'+o.t+'</span></button>').join('');
+  document.querySelectorAll('#c1opts .opt').forEach(b=>b.onclick=()=>{if(S.c1!==null)return;S.c1=+b.dataset.i;const o=C1[S.c1];bump(o.ap,o.in);drawC1()});
+  if(S.c1!==null){const o=C1[S.c1];$('c1res').innerHTML='<div class="consq"><div class="hl">Headline: '+o.hl+'</div>'+o.txt+' <span class="note">(approval '+(o.ap>0?'+':'')+o.ap+', integrity '+(o.in>0?'+':'')+o.in+')</span></div>';$('c1next').classList.remove('hidden')}}
+$('c1next').onclick=()=>{$('c1recap').textContent='Your decision: '+C1[S.c1].t+' Now explain it to the nation. Use at least 3 power words (allegation, inquiry, deny, mislead, double standards, integrity, hold to account, set a precedent…), a passive ("The photos were published…") and a word from Bingham (breach, flout, rule of law).';go(2)};
+
+/* ---------- 2 statement ---------- */
+function upSt(){const t=$('st').value;S.st=t;$('stWc').textContent=wc(t)+' words';S.checks.st=renderChecks('stChk',ST_CHECKS,t);save()}
+$('st').addEventListener('input',upSt);
+$('stNext').onclick=()=>{if(wc($('st').value)<60){$('stWarn').classList.remove('hidden');return}$('stWarn').classList.add('hidden');const n=S.checks.st||0;bump(n*3,n*4);go(3)};
+
+/* ---------- 3 press ---------- */
+function upP(){S.p1=$('p1').value;S.p2=$('p2').value;S.p3=$('p3').value;S.checks.p1=renderChecks('p1Chk',P1_CHECKS,S.p1);S.checks.p2=renderChecks('p2Chk',P2_CHECKS,S.p2);S.checks.p3=renderChecks('p3Chk',P3_CHECKS,S.p3);save()}
+['p1','p2','p3'].forEach(id=>$(id).addEventListener('input',upP));
+$('pNext').onclick=()=>{if(['p1','p2','p3'].some(id=>wc($(id).value)<4)){$('pWarn').classList.remove('hidden');return}$('pWarn').classList.add('hidden');const n=(S.checks.p1||0)+(S.checks.p2||0)+(S.checks.p3||0);bump(n*3-3,n*2);go(4)};
+
+/* ---------- 4 parliament ---------- */
+const BILLS=[
+ {t:'The Clean Hands Act: ministers who break their own rules are banned from office for five years.',base:140},
+ {t:'The Open Cabinet Act: every government meeting is livestreamed online.',base:125},
+ {t:'The Votes at 16 Act: sixteen-year-olds can vote in national elections.',base:115}
+];
+function drawBills(){$('billOpts').innerHTML=BILLS.map((b,i)=>'<button class="opt'+(S.bill===i?' sel':'')+'" data-i="'+i+'" '+(S.vote?'disabled':'')+'><span class="k">'+(i+1)+'</span><span>'+b.t+'</span></button>').join('');
+  document.querySelectorAll('#billOpts .opt').forEach(b=>b.onclick=()=>{if(S.vote)return;S.bill=+b.dataset.i;save();drawBills();$('speechBox').classList.remove('hidden')});
+  if(S.bill!==null)$('speechBox').classList.remove('hidden')}
+function upSp(){const t=$('sp').value;S.sp=t;$('spWc').textContent=wc(t)+' words';S.checks.sp=renderChecks('spChk',SP_CHECKS,t);save()}
+$('sp').addEventListener('input',upSp);
+$('voteBtn').onclick=()=>{if(S.vote)return;if(wc($('sp').value)<90){$('spWarn').classList.remove('hidden');return}$('spWarn').classList.add('hidden');
+  const n=S.checks.sp||0;let ayes=BILLS[S.bill].base+n*4+Math.round((S.ap-50)/3)+Math.round((S.in-50)/5);ayes=clamp(ayes,40,260);const noes=300-ayes;
+  S.vote={ayes,noes,passed:ayes>=151};bump(S.vote.passed?8:-6,n);showVote()};
+function showVote(){if(!S.vote)return;const v=S.vote;$('voteRes').innerHTML='<div class="vote"><div class="ay"><div class="n">'+v.ayes+'</div><div class="note">Ayes</div></div><div><div class="n">'+v.noes+'</div><div class="note">Noes</div></div></div><div class="consq"><div class="hl">'+(v.passed?'The ayes have it. The bill passes.':'The noes have it. The bill fails.')+'</div>'+(v.passed?'Your speech convinced the undecided members.':'Not enough votes. A stronger concession and rebuttal could have changed some minds.')+'</div>';$('spNext').classList.remove('hidden');$('voteBtn').disabled=true}
+$('spNext').onclick=()=>go(5);
+
+/* ---------- 5 quiz ---------- */
+const QZ=[
+ ['The minister','all the allegations. (deny)',['denied']],
+ ['The inquiry found that he had deliberately','Parliament. (mislead)',['misled']],
+ ['After the scandal, she','as party leader. (resign)',['resigned']],
+ ['The pardon set a dangerous','.',['precedent']],
+ ['His team tried to','the scandal: "It was only a work meeting."',['downplay','play down']],
+ ['The strategy',': everyone became even angrier.',['backfired']],
+ ['"One rule for them, one rule for us" is a clear case of double','.',['standards']],
+ ['Voters want leaders with',': honesty and strong moral principles.',['integrity']]
+];
+function drawQuiz(){$('quiz').innerHTML=QZ.map((q,i)=>'<div class="qz"><span>'+(i+1)+'.</span><span>'+q[0]+' <input type="text" data-i="'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+(S.quiz[i]||'').replace(/"/g,'&quot;')+'" aria-label="gap '+(i+1)+'"> '+q[1]+'</span></div>').join('');
+  document.querySelectorAll('#quiz input').forEach(inp=>inp.addEventListener('input',()=>{S.quiz[inp.dataset.i]=inp.value;save()}))}
+$('qCheck').onclick=()=>{let n=0;document.querySelectorAll('#quiz input').forEach(inp=>{const ok=QZ[inp.dataset.i][2].includes(inp.value.trim().toLowerCase());inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);if(ok)n++});
+  if(!S.quizDone){S.quizScore=n;S.quizDone=true;bump(0,n*2)}$('qRes').textContent=n+' / 8 correct.'+(n<8?' Red answers: try again if you want, your first score is kept.':' Perfect.');$('qNext').classList.remove('hidden');save()};
+$('qNext').onclick=()=>go(6);
+
+/* ---------- 6 front page ---------- */
+function totalChecks(){return (S.checks.st||0)+(S.checks.p1||0)+(S.checks.p2||0)+(S.checks.p3||0)+(S.checks.sp||0)}
+const MAXCK=ST_CHECKS.length+1+1+2+SP_CHECKS.length;
+function front(){
+  const ap=S.ap,inn=S.in;let h,sub;
+  if(ap>=65&&inn>=65){h='A Prime Minister the nation can trust';sub='Calm, honest and convincing: '+S.name+' turns a scandal into a moment of leadership.'}
+  else if(ap>=50&&inn>=50){h='PM survives first crisis';sub='A difficult day for '+S.name+', but the government is still standing.'}
+  else if(inn<40){h='Questions over PM\'s integrity';sub='Critics accuse '+S.name+' of double standards. The opposition calls for an inquiry.'}
+  else{h='Stormy first day for new PM';sub=S.name+' loses support in Parliament and in the polls.'}
+  $('fHead').textContent=h;$('fSub').textContent=sub;$('sAp').textContent=ap+'%';$('sIn').textContent=inn;$('sCk').textContent=totalChecks()+' / '+MAXCK;
+}
+function report(){
+  const L=[];L.push('PRIME MINISTER FOR A DAY: homework report');L.push('Student: '+S.name);L.push('Date: '+new Date().toLocaleString('en-GB'));L.push('');
+  L.push('FINAL: approval '+S.ap+'% · integrity '+S.in+' · English checks '+totalChecks()+'/'+MAXCK+' · quiz '+(S.quizScore||0)+'/8');L.push('Front page: '+$('fHead').textContent);L.push('');
+  L.push('1. SCANDAL DECISION: '+(S.c1!==null?'ABCD'[S.c1]+' — '+C1[S.c1].t:'—'));L.push('');
+  L.push('2. STATEMENT ('+wc(S.st)+' words, checks '+(S.checks.st||0)+'/'+ST_CHECKS.length+'):');L.push(S.st);L.push('');
+  L.push('3. PRESS CONFERENCE');L.push('Q1 Did you know? → '+S.p1);L.push('Q2 If the inquiry had started… → '+S.p2);L.push('Q3 Why trust you? → '+S.p3);L.push('');
+  L.push('4. PARLIAMENT: '+(S.bill!==null?BILLS[S.bill].t:'—'));L.push('Vote: '+(S.vote?S.vote.ayes+' ayes / '+S.vote.noes+' noes → '+(S.vote.passed?'PASSED':'FAILED'):'—'));
+  L.push('Speech ('+wc(S.sp)+' words, checks '+(S.checks.sp||0)+'/'+SP_CHECKS.length+'):');L.push(S.sp);L.push('');
+  L.push('5. QUIZ: '+QZ.map((q,i)=>(i+1)+') '+(S.quiz[i]||'—')+(QZ[i][2].includes((S.quiz[i]||'').trim().toLowerCase())?' ✓':' ✗ ('+q[2][0]+')')).join('  '));
+  return L.join('\n');
+}
+$('send').onclick=async()=>{
+  const btn=$('send');btn.disabled=true;btn.textContent='Sending…';const rep=report();
+  if(!TEACHER_EMAIL||TEACHER_EMAIL.indexOf('@')<0){btn.disabled=false;btn.textContent='Send to teacher';$('sendRes').innerHTML='<div class="err">The teacher\'s e-mail is not set up on this page yet. Press <b>Copy my report</b> and send it to your teacher in a message.</div>';return}
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(TEACHER_EMAIL),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'PM for a Day: '+S.name,_template:'box',name:S.name,approval:S.ap+'%',integrity:S.in,english_checks:totalChecks()+'/'+MAXCK,quiz:(S.quizScore||0)+'/8',report:rep})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&(d.success===true||d.success==='true')){btn.textContent='Sent ✓';$('sendRes').innerHTML='<div class="sent"><b>Sent.</b> Your teacher has your report. Good work, Prime Minister.</div>';S.sent=true;save()}
+    else throw new Error(d.message||'not sent');
+  }catch(e){btn.disabled=false;btn.textContent='Send to teacher';
+    const mail='mailto:'+TEACHER_EMAIL+'?subject='+encodeURIComponent('PM for a Day: '+S.name)+'&body='+encodeURIComponent(rep.slice(0,1800));
+    $('sendRes').innerHTML='<div class="err">Automatic sending didn\'t work. Use <a href="'+mail+'">your e-mail app</a>, or press <b>Copy my report</b> and send it in a message.</div>'}
+};
+$('copy').onclick=async()=>{const rep=report();try{await navigator.clipboard.writeText(rep);$('sendRes').innerHTML='<div class="sent">Copied. Paste it into a message to your teacher.</div>'}catch(e){const ta=document.createElement('textarea');ta.value=rep;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove();$('sendRes').innerHTML='<div class="sent">Copied.</div>'}};
+$('restart').onclick=()=>{if(!confirm('Start the whole day again? Your answers will be deleted.'))return;try{localStorage.removeItem('pm-day')}catch(e){}location.reload()};
+
+/* ---------- init ---------- */
+load();meters();drawC1();
+$('st').value=S.st||'';upSt();['p1','p2','p3'].forEach(id=>$(id).value=S[id]||'');upP();
+drawBills();$('sp').value=S.sp||'';upSp();showVote();drawQuiz();
+go(S.step||0);
+</script>
+</body>
+</html>
